@@ -37,7 +37,7 @@ flowchart LR
 ### The network
 
 ```mermaid
-flowchart TB
+flowchart LR
     I["Input<br/>28x28x1"] --> C1["Conv 3x3<br/>26x26x8<br/>ReLU"] --> P1["Max pool 2x2<br/>13x13x8"] --> C2["Conv 3x3<br/>11x11x16<br/>ReLU"] --> P2["Max pool 2x2<br/>5x5x16"] --> F["Dense<br/>400 to 10"] --> A["ArgMax<br/>digit"]
 ```
 
