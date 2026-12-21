@@ -37,7 +37,7 @@ flowchart LR
 ### The network
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["Input<br/>28x28x1"] --> C1["Conv 3x3<br/>26x26x8<br/>ReLU"] --> P1["Max pool 2x2<br/>13x13x8"] --> C2["Conv 3x3<br/>11x11x16<br/>ReLU"] --> P2["Max pool 2x2<br/>5x5x16"] --> F["Dense<br/>400 to 10"] --> A["ArgMax<br/>digit"]
 ```
 
@@ -61,8 +61,7 @@ flowchart TB
     CONV --> MAC["MacArray<br/>16 lanes: codebook lookup,<br/>multiply, accumulate"]
     DENSE --> MAC
     LC --> AM["ArgMax"]
-    A[("Buffer A")] <--> CONV & POOL & DENSE
-    B[("Buffer B")] <--> CONV & POOL & DENSE
+    CONV & POOL & DENSE <--> BUF[("Feature map buffers A and B<br/>ping-pong between layers")]
 ```
 
 * **One engine for every layer.** Each layer is a descriptor: type, input size, channels, shift, ReLU flag, and weight/bias start address. The `LayerController` loads it, works out the output size, and starts the right block. Layers ping-pong between buffers A and B.
